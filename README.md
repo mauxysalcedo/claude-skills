@@ -11,3 +11,9 @@ Colección de skills para Claude. Cada carpeta es una skill con su archivo `SKIL
 - [`inizitech-copywriter`](inizitech-copywriter/SKILL.md): copywriter: ganchos, guiones de 25-30 s, descripciones y CTAs, y adaptación de la estructura de un video viral a Inizitech.
 - [`inizitech-editor-reels`](inizitech-editor-reels/SKILL.md): edita los clips grabados por la dueña en reels verticales de Inizitech: subtítulos, stickers, fotos, grabaciones de pantalla, sonidos y cierre de marca.
 - [`agente-ventas-inizitech`](agente-ventas-inizitech/SKILL.md): diseño, construcción y mejora del agente de IA de ventas de Inizitech (WhatsApp e Instagram con Supabase y n8n).
+- [`agente-whatsapp-negocios`](agente-whatsapp-negocios/SKILL.md): método reutilizable para montarle a un negocio (propio o de un cliente de Above Lab) un agente de IA que atiende por WhatsApp con Kapso, Supabase, Gemini y avisos por Telegram.
+- [`automatizaciones-n8n`](automatizaciones-n8n/SKILL.md): ruta para aprender, construir y vender automatizaciones en n8n, con o sin IA.
+- [`busqueda-practicas`](busqueda-practicas/SKILL.md): buscar vacantes de prácticas que encajen con el perfil, aplicar donde se pueda y registrar todo en la hoja de seguimiento.
+- [`revision-antes-de-entrega`](revision-antes-de-entrega/SKILL.md): revisar un trabajo, examen, presentación o correo contra el enunciado o la rúbrica antes de entregarlo.
+
+La versión que manda es la guardada en Claude. Si cambias una habilidad allá, actualiza esta copia. Para reinstalar una: comprime su carpeta en .zip y súbela en Claude → Skills → "+".

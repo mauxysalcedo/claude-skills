@@ -1,11 +1,23 @@
 ---
 name: "agente-ventas-inizitech"
-description: "Úsala cuando Mauxy quiera diseñar, construir o mejorar el agente de IA de ventas de Inizitech (WhatsApp e Instagram con Supabase y n8n)."
+description: "Úsala cuando Mauxy quiera diseñar, construir o mejorar el agente de IA de ventas de Inizitech (WhatsApp e Instagram con Supabase, Kapso y n8n)."
 ---
 
 # Agente de IA de ventas de Inizitech
 
 Guía para construir con Mauxy un agente de IA que atiende clientes de Inizitech por WhatsApp e Instagram, registra pedidos en una base de datos y le avisa a ella para confirmar el pago.
+
+## Estado actual (30/11/2026): EN VIVO en el 304
+
+Antes de proponer nada, revisa el estado real: clona el repo privado `mauxysalcedo/inizitech-agente-whatsapp` y lee `README.md`, `docs/decisiones.md`, `docs/configuracion.md` y `supabase/functions/whatsapp-agente/index.ts`. Lo de abajo (n8n, tablas clientes/pedidos del borrador) es el plan original; lo que manda es el repo.
+
+- **Arquitectura real:** WhatsApp 304 (coexistencia) → **Kapso** (webhook firmado HMAC, `X-Webhook-Signature`) → **Supabase Edge Function `whatsapp-agente`** (verify_jwt=false) → **Gemini** (AI Studio, plan gratis) → respuesta por la API de Kapso → avisos por **Telegram** (bot de siempre; a Mauxy y Mayi).
+- **Tablas del bot** (RLS cerrada, solo por funciones con el secreto de Vault `bot_pausas_secreto`): `bot_pausas`, `bot_memoria` (10 msgs, 24 h), `bot_textos` (textos y prompt editables). Lee `productos_publicos` y `zonas_domicilio` con la clave pública.
+- **Funciones SQL:** `pausar_chat`, `chat_pausado`, `activar_chat`, `listar_pausas`, `guardar_mensaje`, `leer_memoria`, `leer_textos`, `link_enviado`, `audios_pendientes`. Tarea pg_cron `revisar-audios-whatsapp` (cada minuto).
+- **Secretos de la función:** KAPSO_API_KEY, KAPSO_WEBHOOK_SECRET, GEMINI_API_KEY, BOT_SECRETO, TELEGRAM_BOT_TOKEN, TELEGRAM_AVISOS_CHAT_IDS, GEMINI_MODELOS (`gemini-3.5-flash-lite,gemini-3.8-flash,gemini-3.1-flash-lite`), KAPSO_GRAPH_VERSION (v24.0). Opcionales: NUMEROS_PRUEBA (modo prueba), TELEGRAM_CONTROL_TOKEN (bot de control, código listo pero NO activado por decisión de Mauxy).
+- **Comportamiento:** reglas fijas para mandar la llave y las formas de pago (mensaje fijo): cuando confirma un pedido de la página ("Quiero confirmar mi pedido INZ-…", aunque venga con algo antes), cuando pregunta cómo o dónde pagar ("¿cuál es la llave?", "¿por dónde pago?"; siempre), o cuando dice que ya hizo el pedido o manda solo el número INZ (solo si no se mandó en las últimas 24 h) — cambio del 30/11, versión 20; foto/PDF (comprobante → pausa 30 min + aviso), audio (pide texto; si en 5 min no escribe → pasa a Mauxy), resto con Gemini. Link de pedidos una vez por conversación (se repite si lo piden o dicen que van a comprar). Espera 5 s para juntar mensajes seguidos. Direcciones tapadas antes de ir a Gemini (nombres no, por decisión de Mauxy). Se calla 30 min si Mauxy escribe desde el celular y 30 min al escalar (antes 2 h; Mauxy lo bajó el 30/11). Copia de todas sus habilidades en el repo `mauxysalcedo/claude-skills` y de estas dos en Google Drive.
+- **Reglas que puso Mauxy:** no tocar clientes, pedidos, `telegram-webhook` ni las otras Edge Functions (alerta-pedido, shopify-pedidos, cumpleanos-diario, recordatorio-pendientes). Claves solo en secretos; ella las pega, tú nunca las ves (verifica con la huella SHA256 que muestra Supabase). $0: si algo cuesta, para y avisa.
+- **Saludo automático y mensaje de ausencia de WhatsApp Business deben estar APAGADOS** (si no, el agente cree que Mauxy escribió y se calla).
 
 ## Por qué existe este proyecto
 
@@ -98,6 +110,12 @@ Si el tiempo no alcanza, recorta Instagram y los seguimientos automáticos; lo e
 
 No lances algo sin probar en plena temporada de diciembre. Mientras el agente no esté probado, ella atiende con la capa gratis: mensaje de bienvenida, mensaje de ausencia, respuestas rápidas y catálogo en WhatsApp Business, más respuestas guardadas y preguntas frecuentes en Instagram.
 
+## Plan de enero 2027
+
+1. **Gemini pago con los créditos de Google AI Pro** (protege los datos: en el plan pago Google no usa los mensajes para entrenar). Google AI Pro trae 10 USD/mes en créditos de Google Cloud por el Google Developer Program. Pasos: entrar a AI Studio o a developers.google.com/program/my-benefits con la cuenta que tiene el plan (la prueba de estudiante quedó en la cuenta personal de Mauxy), crear el perfil de Developer Program, reclamar los créditos, vincular una cuenta de facturación de Cloud, crear una clave nueva en ese proyecto y pegarla en `GEMINI_API_KEY`. Sin cambios de código. Riesgo: en Colombia Google Cloud puede pedir prepago (el 29/11 pidió 100.000 COP); si lo pide, PARAR y preguntarle. Poner alerta de presupuesto. Costo estimado con 3.5 Flash-Lite: menos de 1 USD/mes con su volumen.
+2. **Kapso + n8n en Hostinger VPS** (plan KVM 1: 19.900 COP/mes en promoción, renueva a 38.900 COP/mes, pago por adelantado; verificar antes de comprar; es un gasto, ella decide). Objetivo: que Mauxy pueda ver y modificar el flujo en cajitas sin Claude Code, y replicarlo para otros negocios (Above Lab). Migrar por partes y dejar la Edge Function como respaldo hasta que n8n pase las mismas pruebas.
+3. **Bot de control en Telegram** solo si las pausas empiezan a estorbar: crear bot en BotFather, secreto `TELEGRAM_CONTROL_TOKEN`, y correr la tarea `configurar-telegram` (POST a la función con `X-Bot-Tarea: configurar-telegram` y `X-Bot-Secreto` desde Vault vía pg_net).
+
 ## Antes de que se acabe Claude Code
 
 El último día del mes:
@@ -107,4 +125,4 @@ El último día del mes:
 
 ## Primer paso en un chat nuevo
 
-Empieza por el **diseño del flujo**, sin abrir Claude Code: qué hace el agente paso a paso, qué textos usa, qué datos pide y cuándo pasa la conversación. Revisa primero las decisiones pendientes del documento de reestructuración (garantía, tiempos de entrega, horario, descuentos), porque el agente las necesita para responder.
+El agente ya existe y está en vivo. Empieza leyendo el repo (ver "Estado actual") y los logs de la función en Supabase antes de opinar. Para cualquier cambio: probar con frases de ejemplo antes de desplegar, verificar que lo desplegado sea igual al repo, probar con mensajes reales desde el 320 (si una prueba escala, el 320 queda en pausa: quitarla con `update bot_pausas set pausado_hasta = now() where telefono = '57' || '<su número de 320 sin espacios>'`), y subir el cambio al repo con su nota en `docs/decisiones.md`.
