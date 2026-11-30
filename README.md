@@ -10,8 +10,9 @@ Colección de skills para Claude. Cada carpeta es una skill con su archivo `SKIL
 - [`inizitech-ideas`](inizitech-ideas/SKILL.md): generador de ideas: analiza las cuentas de referencia que elige la dueña y las convierte en ideas de video o carrusel para Inizitech, con filtro de marca.
 - [`inizitech-copywriter`](inizitech-copywriter/SKILL.md): copywriter: ganchos, guiones de 25-30 s, descripciones y CTAs, y adaptación de la estructura de un video viral a Inizitech.
 - [`inizitech-editor-reels`](inizitech-editor-reels/SKILL.md): edita los clips grabados por la dueña en reels verticales de Inizitech: subtítulos, stickers, fotos, grabaciones de pantalla, sonidos y cierre de marca.
-- [`agente-whatsapp-negocios`](agente-whatsapp-negocios/SKILL.md): método reutilizable para montarle a un negocio (propio o de un cliente) un agente de IA que atiende por WhatsApp con Kapso, Supabase, Gemini y avisos por Telegram.
 - [`automatizaciones-n8n`](automatizaciones-n8n/SKILL.md): ruta para aprender, construir y vender automatizaciones en n8n, con o sin IA.
+
+El método para montar un agente de WhatsApp con IA (`agente-whatsapp-negocios`) está en [`mauxysalcedo/inizitech-agente-whatsapp`](https://github.com/mauxysalcedo/inizitech-agente-whatsapp/tree/main/habilidades), junto al código del agente.
 - [`revision-antes-de-entrega`](revision-antes-de-entrega/SKILL.md): revisar un trabajo, examen, presentación o correo contra el enunciado o la rúbrica antes de entregarlo.
 
 Para reinstalar una: comprime su carpeta en .zip y súbela en Claude → Skills → "+".

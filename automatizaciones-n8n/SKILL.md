@@ -61,7 +61,7 @@ Empezar siempre por el 1: es chiquito, no toca nada de lo que ya funciona y ense
 - Ideas vendibles sin IA: formulario → hoja → aviso al dueño; recordatorios de citas o de pagos; cotizaciones o contratos desde plantilla; reporte semanal del negocio; comprobantes automáticos.
 - **Licencia de n8n (Sustainable Use License):** construir, mantener y operar flujos para clientes está permitido si los clientes no entran al n8n propio. Lo que no se permite es alojar n8n como servicio para que los clientes construyan sus propios flujos. Hay zona gris si se alojan los flujos y credenciales de clientes en el n8n propio. Lo más seguro: **cada cliente con su propio n8n**, montado y mantenido por quien lo vende. Confirmar con license@n8n.io antes de cobrar.
 - Cómo cobrar: por montarlo y por mantenerlo. Los precios los decide quien vende.
-- Para un agente de WhatsApp con IA, usar la habilidad agente-whatsapp-negocios.
+- Para un agente de WhatsApp con IA, usar la habilidad agente-whatsapp-negocios (repo `mauxysalcedo/inizitech-agente-whatsapp`, carpeta `habilidades/`).
 
 ## Dejar registro
 
