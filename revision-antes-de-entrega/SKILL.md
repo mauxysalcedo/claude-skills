@@ -1,15 +1,15 @@
 ---
 name: "revision-antes-de-entrega"
-description: "Úsala cuando Mauxy pida revisar un trabajo, examen, presentación, correo o respuesta antes de entregarlo o enviarlo, contra el enunciado o la rúbrica."
+description: "Úsala cuando pidan revisar un trabajo, examen, presentación, correo o respuesta antes de entregarlo o enviarlo, contra el enunciado o la rúbrica."
 ---
 
 # Revisión antes de entrega
 
-Objetivo: que Mauxy entregue sin errores evitables y sabiendo defender cada decisión. La revisión es de ella; Claude señala y propone, no reescribe su trabajo a menos que ella lo pida.
+Objetivo: que la persona entregue sin errores evitables y sabiendo defender cada decisión. La revisión es suya; Claude señala y propone, no reescribe su trabajo a menos que se lo pidan.
 
 ## 1. Reunir lo necesario
 - **El trabajo real:** abre y lee el archivo completo (docx, pdf, captura, tablero). No opines por un resumen.
-- **El enunciado o la rúbrica:** si no está, pídelo en una línea. Si ella quiere seguir sin él, revisa con criterios generales y dilo.
+- **El enunciado o la rúbrica:** si no está, pídelo en una línea. Si quiere seguir sin él, revisa con criterios generales y dilo.
 - **Contexto:** materia, si es individual o grupal, si cuenta para nota y la fecha de entrega. Si cuenta poco (encuesta, borrador), basta con corregir los errores.
 
 ## 2. Revisar, en este orden
@@ -30,7 +30,7 @@ Corto, directo y en español casual:
 
 No repitas el trabajo completo. Si propones una versión nueva de una parte, que sea solo esa parte.
 
-## 4. Aplicar correcciones (solo si ella lo pide)
+## 4. Aplicar correcciones (solo si lo piden)
 - Edita el archivo en su mismo formato (docx → docx) y entrégalo con un nombre que lo distinga (por ejemplo, `_CORREGIDO`).
 - Respeta su voz y su estructura; cambia solo lo señalado.
 - Al final, di en una línea qué cambió y qué quedó pendiente de su parte.

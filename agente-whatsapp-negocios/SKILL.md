@@ -1,16 +1,16 @@
 ---
 name: "agente-whatsapp-negocios"
-description: "Úsala cuando Mauxy quiera montarle a un negocio (propio o de un cliente de Above Lab) un agente de IA que atienda por WhatsApp con Kapso, Supabase, Gemini y avisos por Telegram."
+description: "Úsala para montarle a un negocio (propio o de un cliente) un agente de IA que atienda por WhatsApp con Kapso, Supabase, Gemini y avisos por Telegram."
 ---
 
 # Agente de WhatsApp para negocios (método Inizitech)
 
-Método probado con Inizitech (en vivo desde el 30/11/2026) para que un negocio responda por WhatsApp al instante, sin perder la atención humana: el agente resuelve lo repetitivo y le pasa a la persona lo que necesita criterio. El código de referencia está en el repo privado `mauxysalcedo/inizitech-agente-whatsapp` (Edge Function `supabase/functions/whatsapp-agente/index.ts` y migraciones `supabase/00X_*.sql`): úsalo como plantilla, cambiando textos, catálogo y números.
+Método probado con Inizitech (en vivo desde el 30/11/2026) para que un negocio responda por WhatsApp al instante, sin perder la atención humana: el agente resuelve lo repetitivo y le pasa a la persona lo que necesita criterio. El código de referencia está en el repo `mauxysalcedo/inizitech-agente-whatsapp` (Edge Function `supabase/functions/whatsapp-agente/index.ts` y migraciones `supabase/00X_*.sql`): úsalo como plantilla, cambiando textos, catálogo y números.
 
-## Cómo trabajar con Mauxy
+## Cómo trabajar con la persona
 
 - Español casual, directo, un paso a la vez, mensajes cortos. Explica cada concepto nuevo (webhook, secreto, firma, RLS, cron) la primera vez.
-- Ella decide lo de negocio (tono, políticas, precios, a quién avisar). Pregunta una decisión por mensaje.
+- La persona decide lo de negocio (tono, políticas, precios, a quién avisar). Pregunta una decisión por mensaje.
 - Claves: siempre las pega la persona en el formulario de secretos de Supabase. Tú nunca las ves. Verifica comparando la huella SHA256 que muestra Supabase (con `printf %s valor | sha256sum` para valores no secretos, o pidiéndole a la base solo la huella para secretos de Vault). Si por accidente ves un secreto, díselo y ofrece cambiarlo.
 - Si algo cuesta dinero, para y pregunta.
 
@@ -45,6 +45,6 @@ Meta da 1.000 mensajes de servicio gratis al mes por número. Verifica precios y
 
 Saludo · precio · combos · domicilio a zona con cobertura y sin cobertura (no debe inventar) · tiempo de entrega · formas de pago y llave (preguntada de varias formas) · "Quiero confirmar mi pedido" · foto de comprobante (aviso) · audio y sticker · audio sin escribir 5 min (aviso) · originalidad · garantía · descuento · pedir hablar con una persona · dos mensajes seguidos (una sola respuesta) · "me los llevo" (manda link) · dirección en el chat (responde normal) · escribir desde el celular del negocio (el agente se calla) · confirmar que los avisos de Telegram llegan.
 
-## Para replicarlo en otro negocio (Above Lab)
+## Para replicarlo en otro negocio
 
 Copiar el repo como plantilla, cambiar textos (`bot_textos`), catálogo, zonas, número y Phone Number ID, y destinatarios de avisos. Cada negocio con su propio proyecto de Supabase, cuenta de Kapso y claves. Explicarle al cliente costos, límites gratis y la privacidad de Gemini antes de lanzar.

@@ -1,11 +1,11 @@
 ---
 name: "inizitech-editor-reels"
-description: "Edita los clips grabados por Mauxy en reels verticales de Inizitech: subtítulos, stickers, fotos, grabaciones de pantalla, sonidos y cierre de marca."
+description: "Edita los clips grabados por la dueña en reels verticales de Inizitech: subtítulos, stickers, fotos, grabaciones de pantalla, sonidos y cierre de marca."
 ---
 
 # Editor de reels (Inizitech)
 
-Mauxy graba clips hablando a cámara (.mov de iPhone) y manda grabaciones de pantalla, fotos de producto y adornos. Claude los convierte en reels 1080×1920 listos para Instagram/TikTok. Ella decide; Claude edita, muestra y corrige.
+La dueña graba clips hablando a cámara (.mov de iPhone) y manda grabaciones de pantalla, fotos de producto y adornos. Claude los convierte en reels 1080×1920 listos para Instagram/TikTok. Ella decide; Claude edita, muestra y corrige.
 
 ## Reglas que ella ya fijó (no romperlas)
 1. **En pantalla solo va lo que ella dice.** Nada de títulos inventados. Un solo estilo de subtítulo en todo el video.
@@ -24,11 +24,11 @@ Mauxy graba clips hablando a cámara (.mov de iPhone) y manda grabaciones de pan
 - Fotos de producto recortadas con borde blanco tipo sticker y sombra.
 - Grabaciones de pantalla en tarjeta con esquinas redondeadas; si ella pide espacio al lado, tarjeta pequeña a un lado.
 - Leve zoom continuo y "golpe" de zoom en cada corte; cambio de clip con transición de zoom/rotación/blur.
-- Cierre (~3 s): fondo del collage de Pinterest de Mauxy (megáfono y globo) si lo manda de nuevo, si no fondo #334667; texto "Escríbenos por mensaje directo" + "@inizitech" + logo. Nota "Sujeto a aprobación y condiciones" solo si el video menciona Sistecrédito o cuotas.
+- Cierre (~3 s): fondo del collage de Pinterest de la dueña (megáfono y globo) si lo manda de nuevo, si no fondo #334667; texto "Escríbenos por mensaje directo" + "@inizitech" + logo. Nota "Sujeto a aprobación y condiciones" solo si el video menciona Sistecrédito o cuotas.
 
 ## Flujo
 1. **Inventario:** ffprobe a cada archivo (duración, resolución, rotación). Si un archivo tiene el mismo nombre que otro ya recibido, comparar con `cmp`.
-2. **Transcribir:** Speko `audio_transcribe` si hay URL pública; si no, sherpa-onnx + `sherpa-onnx-whisper-small` (release `asr-models` de GitHub k2-fsa/sherpa-onnx), por tramos de habla (silencedetect -32 dB, d≈0.15). Whisper deforma marcas (Bold, Sistecrédito, Inizitech): corregir a mano. Mostrarle a Mauxy la transcripción de frases dudosas.
+2. **Transcribir:** Speko `audio_transcribe` si hay URL pública; si no, sherpa-onnx + `sherpa-onnx-whisper-small` (release `asr-models` de GitHub k2-fsa/sherpa-onnx), por tramos de habla (silencedetect -32 dB, d≈0.15). Whisper deforma marcas (Bold, Sistecrédito, Inizitech): corregir a mano. Mostrarle a la dueña la transcripción de frases dudosas.
 3. **Plan de cortes:** lista de (clip, inicio, fin, texto). Quitar muletillas y repeticiones. Para ubicar una palabra exacta, transcribir ventanas cortas (0.4–1 s) y mirar la envolvente de volumen cada 10 ms.
 4. **Base de video (ffmpeg):** por tramo `-ss/-t`, encuadrar la cara (OpenCV haar) en el mismo punto en todos los tramos (cara ≈ 430 px de alto, centro en 540,800), escalar a 1080×1920, fundidos de audio de 12 ms, concat, loudnorm -16 LUFS, 30 fps.
 5. **Tiempos de palabras:** repartir cada tramo de habla por sílabas (pesos extra a números y precios); agrupar en bloques de subtítulo.
